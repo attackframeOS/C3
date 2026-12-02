@@ -61,6 +61,7 @@
     <ClCompile Include="$(MSBuildThisFileDirectory)sqlite\sqlite3.c" />
     <ClCompile Include="$(MSBuildThisFileDirectory)FSecure\Crypto\AESCTR.cpp" />
     <ClCompile Include="$(MSBuildThisFileDirectory)FSecure\C3\Interfaces\Channels\EwsTask.cpp" />
+    <ClCompile Include="$(MSBuildThisFileDirectory)tinyAES\aes.c" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="$(MSBuildThisFileDirectory)CppCodec\base32_default_crockford.hpp" />
@@ -158,6 +159,8 @@
     <ClInclude Include="$(MSBuildThisFileDirectory)sqlite\sqlite3.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)FSecure\Crypto\AESCTR.h" />
     <ClInclude Include="$(MSBuildThisFileDirectory)FSecure\C3\Interfaces\Channels\EwsTask.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)tinyAES\aes.h" />
+    <ClInclude Include="$(MSBuildThisFileDirectory)tinyAES\aes.hpp" />
   </ItemGroup>
   <ItemGroup>
     <MASM Include="$(MSBuildThisFileDirectory)FSecure\WinTools\syscalls.asm" />
