@@ -87,21 +87,8 @@ namespace std
 	template<>
 	inline basic_string<char, std::char_traits<char>, FSecure::SecureAllocator<char>>::~basic_string() noexcept
 	{
-		// Clear internal buffer if SSO is in effect
-#if _MSC_VER >= 1920 // v142 toolset
-		auto& _My_data = _Mypair._Myval2;
-#elif _MSC_VER >= 1910 // v141 toolset
-		auto& _My_data = this->_Get_data();
-#else
-#error Unsupported toolset
-#endif
-
-#if defined(__clang__)
-		if (!_My_data._Large_mode_engaged())
-#else
-		if (!_My_data._Large_string_engaged())
-#endif
-			SecureZeroMemory(_My_data._Bx._Buf, sizeof _My_data._Bx._Buf);
+		// Clear the storage regardless of whether SSO or heap allocation is in effect.
+		SecureZeroMemory(const_cast<char*>(data()), capacity() * sizeof(char));
 
 		// This is a copy of basic_string dtor
 		_Tidy_deallocate();
@@ -112,21 +99,8 @@ namespace std
 	template<>
 	inline basic_string<wchar_t, std::char_traits<wchar_t>, FSecure::SecureAllocator<wchar_t>>::~basic_string() noexcept
 	{
-		// Clear internal buffer if SSO is in effect
-#if _MSC_VER >= 1920 // v142 toolset
-		auto& _My_data = _Mypair._Myval2;
-#elif _MSC_VER >= 1910 // v141 toolset
-		auto& _My_data = this->_Get_data();
-#else
-#error Unsupported toolset
-#endif
-
-#if defined(__clang__)
-		if (!_My_data._Large_mode_engaged())
-#else
-		if (!_My_data._Large_string_engaged())
-#endif
-			SecureZeroMemory(_My_data._Bx._Buf, sizeof _My_data._Bx._Buf);
+		// Clear the storage regardless of whether SSO or heap allocation is in effect.
+		SecureZeroMemory(const_cast<wchar_t*>(data()), capacity() * sizeof(wchar_t));
 
 		// This is a copy of basic_string dtor
 		_Tidy_deallocate();
